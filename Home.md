@@ -1,11 +1,14 @@
 The Groovy TestNG plugins allows you to execute TestNG tests in a Groovy project.
 
+**LATEST VERSION: 0.1.2**
+
+
 # Loading the Plugin
 
 Here is how you load this plugin:
 
 ```groovy
-groovyTestNG = loadPlugin(id: "org.savantbuild.plugin:groovy-testng:0.1.0")
+groovyTestNG = loadPlugin(id: "org.savantbuild.plugin:groovy-testng:0.1.2")
 ```
 
 
