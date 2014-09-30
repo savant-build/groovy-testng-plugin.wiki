@@ -1,6 +1,6 @@
 The Groovy TestNG plugins allows you to execute TestNG tests in a Groovy project.
 
-**LATEST VERSION: 0.1.2**
+**LATEST VERSION: 0.2.0**
 
 
 # Loading the Plugin
@@ -8,7 +8,7 @@ The Groovy TestNG plugins allows you to execute TestNG tests in a Groovy project
 Here is how you load this plugin:
 
 ```groovy
-groovyTestNG = loadPlugin(id: "org.savantbuild.plugin:groovy-testng:0.1.2")
+groovyTestNG = loadPlugin(id: "org.savantbuild.plugin:groovy-testng:0.2.0")
 ```
 
 
@@ -41,7 +41,64 @@ Here's an example of the **~/.savant/plugins/org.savantbuild.plugin.groovy.prope
 2.2=/Library/Groovy/Versions/2.2/Home
 ```
 
-This class has additional fields that allow you to configure the command-line arguments passed to the Java when it is run, the verbosity of the TestNG output, and the location of the test reports. You can refer to the JavaDoc for that class for more information.
+This class has additional fields that allow you to configure the command-line arguments passed to the Java when it is run, the verbosity of the TestNG output, and the location of the test reports. These settings are covered below.
+
+## JVM Arguments
+
+You can specify additional parameters to the JVM when TestNG is run to execute your tests using the **jvmArguments** field on the settings class. Here is an example:
+
+```groovy
+groovyTestNG.settings.jvmArguments = "-Dsome.param=true"
+```
+
+## Invoke Dynamic
+
+The **indy** flag toggles whether or not invoke dynamic support is enabled when TestNG is run to execute your tests. This is set to **false** by default. This flag can be set like this:
+
+```groovy
+groovyTestNG.settings.indy = true
+```
+
+## Verbosity
+
+You can control the verbosity of the TestNG output using the **verbosity** field on the settings class. Here is an example:
+
+```groovy
+groovyTestNG.settings.verbosity = 10
+```
+
+The value is an integer where higher values mean more verbosity.
+
+## Report Output Directory
+
+The directory that the test reports are generated in can be changed using the **reportDirectory** field on the settings class. Here is an example:
+
+```groovy
+groovyTestNG.settings.reportDirectory = Paths.get("build/reports/tests")
+```
+
+## Dependencies
+
+You can configure the dependencies that are included when TestNG is run using the **dependencies** field on the settings class. Here is an example:
+
+```groovy
+groovyTestNG.settings.dependencies = [
+    [group: "provided", transitive: true, fetchSource: false],
+    [group: "compile", transitive: true, fetchSource: false],
+    [group: "runtime", transitive: true, fetchSource: false],
+    [group: "test-compile", transitive: true, fetchSource: false],
+    [group: "test-runtime", transitive: true, fetchSource: false]
+  ]
+```
+
+This configuration is the default. It ensures that the **provided**, **compile**, **runtime**, **test-compile**, **test-runtime** and all of their transitive dependencies in any groups are included. If you want to configure a different set of groups, here are the attributes you can use for each dependency definition (the Maps inside the main list):
+
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| group | The dependency group to include | String | true |
+| transitive | Determines if transitive dependencies are included or not | boolean | true |
+| fetchSource | Determines if the source for the dependencies or downloaded or not | boolean | true |
+| transitiveGroups | The transitive dependency groups to fetch. This is only used if transitive is set to true | List\<String> | false |
 
 
 # Executing Tests
@@ -50,4 +107,16 @@ This plugin provides a single method to run the tests. Here is an example of cal
 
 ```groovy
 groovyTestNG.test()
+```
+
+You can also control the TestNG groups that are run by passing in a set of groups to the **test** method like this:
+
+```groovy
+groovyTestNG.test(groups: ["unit"])
+```
+
+Finally, you can run a single test using the command-line **test** switch like this:
+
+```shell
+$ sb test --test=FooBarTest
 ```
