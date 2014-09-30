@@ -1,9 +1,11 @@
+# Groovy TestNG Plugin
+
 The Groovy TestNG plugins allows you to execute TestNG tests in a Groovy project.
 
 **LATEST VERSION: 0.2.0**
 
 
-# Loading the Plugin
+## Loading the Plugin
 
 Here is how you load this plugin:
 
@@ -12,7 +14,7 @@ groovyTestNG = loadPlugin(id: "org.savantbuild.plugin:groovy-testng:0.2.0")
 ```
 
 
-# Settings
+## Settings
 
 The Groovy TestNG plugin requires a couple of configuration settings including the Groovy version and the Java version to execute the tests with. The settings for the plugin are configured via the **GroovyTestNGSettings** class. The **GroovyTestNGPlugin** class has a field named **settings** that is the main instance of this class. Here is an example of configuring the plugin:
 
@@ -43,7 +45,7 @@ Here's an example of the **~/.savant/plugins/org.savantbuild.plugin.groovy.prope
 
 This class has additional fields that allow you to configure the command-line arguments passed to the Java when it is run, the verbosity of the TestNG output, and the location of the test reports. These settings are covered below.
 
-## JVM Arguments
+### JVM Arguments
 
 You can specify additional parameters to the JVM when TestNG is run to execute your tests using the **jvmArguments** field on the settings class. Here is an example:
 
@@ -51,7 +53,7 @@ You can specify additional parameters to the JVM when TestNG is run to execute y
 groovyTestNG.settings.jvmArguments = "-Dsome.param=true"
 ```
 
-## Invoke Dynamic
+### Invoke Dynamic
 
 The **indy** flag toggles whether or not invoke dynamic support is enabled when TestNG is run to execute your tests. This is set to **false** by default. This flag can be set like this:
 
@@ -59,7 +61,7 @@ The **indy** flag toggles whether or not invoke dynamic support is enabled when 
 groovyTestNG.settings.indy = true
 ```
 
-## Verbosity
+### Verbosity
 
 You can control the verbosity of the TestNG output using the **verbosity** field on the settings class. Here is an example:
 
@@ -69,7 +71,7 @@ groovyTestNG.settings.verbosity = 10
 
 The value is an integer where higher values mean more verbosity.
 
-## Report Output Directory
+### Report Output Directory
 
 The directory that the test reports are generated in can be changed using the **reportDirectory** field on the settings class. Here is an example:
 
@@ -77,7 +79,7 @@ The directory that the test reports are generated in can be changed using the **
 groovyTestNG.settings.reportDirectory = Paths.get("build/reports/tests")
 ```
 
-## Dependencies
+### Dependencies
 
 You can configure the dependencies that are included when TestNG is run using the **dependencies** field on the settings class. Here is an example:
 
@@ -101,7 +103,7 @@ This configuration is the default. It ensures that the **provided**, **compile**
 | transitiveGroups | The transitive dependency groups to fetch. This is only used if transitive is set to true | List\<String> | false |
 
 
-# Executing Tests
+## Executing Tests
 
 This plugin provides a single method to run the tests. Here is an example of calling this method:
 
