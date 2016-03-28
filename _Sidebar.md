@@ -1,5 +1,5 @@
 ### Main Docs
 
 * [[Home]]
-* [JavaDoc](https://inversoft.github.io/savant-groovy-testng-plugin/index.html)
+* [JavaDoc](http://www.inversoft.org/savant-groovy-testng-plugin/)
 * [Main Savant Build Docs](https://github.com/inversoft/savant-core/wiki)
